@@ -743,6 +743,82 @@ section.block{scroll-margin-top:86px}
   :root{--pad:clamp(64px,5vw,110px)}
   .rail{padding:0 clamp(54px,5vw,120px)}
 }
+/* ---- round 4: high-res garments, much bigger everywhere ---- */
+/* hero: the crisp Graphic Tee itself, not the small board artwork */
+.hero-art{right:1.5%;height:94%;opacity:1;-webkit-mask-image:none;mask-image:none;
+  filter:drop-shadow(0 36px 44px rgba(0,0,0,.55))}
+.hero-shade{background:linear-gradient(90deg,rgba(28,30,37,.97) 30%,rgba(28,30,37,.5) 47%,rgba(28,30,37,0) 60%)}
+.hero-meta span{background:rgba(28,30,37,.72);color:var(--cream);padding:8px 14px;border-radius:999px}
+.statement img{height:112%;opacity:.62}
+/* stage + rail: taller, garments fill their columns and overlap a touch like a real rail */
+.stage{height:min(880px,calc(100svh - 88px));min-height:680px}
+.stage-head{padding-top:clamp(18px,2.8vh,32px)}
+.g-stack{height:clamp(360px,44vh,440px)}
+.piece-inner{justify-content:center}
+.piece-label{margin-top:4px}
+.g-stack img{width:135%}
+.piece[data-id="hoodie"] .g-stack img{width:150%}
+.piece[data-id="crew"] .g-stack img{width:132%}
+.piece[data-id="graphic"] .g-stack img{width:122%}
+.piece[data-id="cargo"] .g-stack img{width:72%}
+.piece-label .nm{font-size:clamp(17px,1.6vw,22px)}
+.piece-label .cw{font-size:11px}
+/* detail: garment is the stage; tags clear of it, recs down the left edge */
+.tags{top:88px;left:calc(50% + clamp(348px,25vw,448px))}
+.ghost-num{top:33%}
+.detail-bottom{padding-top:14px}
+.detail-bottom .desc{margin-top:7px}
+.controls{margin-top:10px;gap:8px}
+.recs{position:absolute;left:clamp(16px,2.6vw,42px);bottom:26px;margin:0;
+  flex-direction:column;align-items:center;gap:9px}
+.recs .caps{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.rec-btn{width:48px;height:48px;background:rgba(255,253,248,.94)}
+.stock-note{margin-top:7px}
+.zoom-stage img{height:min(90svh,1020px)}
+/* compact detail footer on desktop = taller garment zone */
+@media(min-width:821px){
+  .stage{height:min(920px,calc(100svh - 76px))}
+  .detail-bottom{padding-bottom:16px}
+  .detail-bottom h2{font-size:clamp(32px,3.2vw,44px)}
+  .detail-bottom .desc{max-width:80ch;font-size:14px;margin-top:6px}
+  .controls{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;margin-top:10px}
+  .detail-links{margin-top:8px}
+  .stock-note{margin-top:5px}
+}
+/* lookbook row built from the real garment shots, not the small board crop */
+.look-row{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:6px;
+  background:linear-gradient(180deg,#e9e4d6,var(--cream-2));border-radius:22px;
+  padding:26px 18px 10px;min-height:100%}
+.look-row img{width:100%;height:clamp(240px,30vw,380px);object-fit:contain;object-position:bottom}
+.tag-card img{aspect-ratio:4/3.1}
+.post .tile.ink{background:var(--ink)}
+.post .tile.ink img{object-fit:contain;padding:14px}
+@media(max-width:1180px){
+  .tags{left:auto;right:22px}
+}
+@media(max-width:820px){
+  .hero-art{display:none}
+  .stage{height:auto;min-height:0}
+  .stage.detail{height:calc(100svh - 62px);min-height:680px}
+  .piece{flex-basis:87%}
+  .g-stack{height:clamp(340px,41svh,440px)}
+  .g-stack img{width:126%}
+  .piece[data-id="hoodie"] .g-stack img{width:126%}
+  .piece[data-id="crew"] .g-stack img{width:122%}
+  .piece[data-id="graphic"] .g-stack img{width:114%}
+  .piece[data-id="cargo"] .g-stack img{width:70%}
+  .tags{top:64px;right:8px;gap:8px}
+  .swing-tag{width:56px}
+  .ghost-num{top:29%}
+  .detail-bottom{padding:12px 14px 14px}
+  .detail-bottom .desc{display:none}
+  .detail-bottom h2{font-size:29px}
+  .recs{position:static;flex-direction:row;margin-top:9px;gap:8px}
+  .recs .caps{writing-mode:horizontal-tb;transform:none;max-width:70px;line-height:1.45;text-align:right}
+  .rec-btn{width:44px;height:44px}
+  .look-row{grid-template-columns:1fr 1fr;padding:18px 12px 6px}
+  .look-row img{height:230px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
@@ -799,7 +875,7 @@ section.block{scroll-margin-top:86px}
 
 <!-- ============ CAMPAIGN HERO ============ -->
 <section class="hero blueprint" aria-label="ARES Warrior campaign">
-  <img class="hero-art" id="heroArt" src="assets/img-a7b7c31770fe.webp" width="333" height="388" alt="" aria-hidden="true">
+  <img class="hero-art" id="heroArt" src="assets/img-dba632a2ced8.webp" width="1055" height="1067" alt="" aria-hidden="true">
   <img class="hero-garment" src="assets/img-dba632a2ced8.webp" width="1055" height="1067" alt="" aria-hidden="true">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-slashes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -832,7 +908,7 @@ section.block{scroll-margin-top:86px}
     <div class="rail" id="rail">
       <button class="piece" data-id="tee" aria-label="View Oversized Tee, black, £38"><span class="piece-inner">
         <svg class="hanger" aria-hidden="true"><use href="#hanger"/></svg>
-        <span class="g-stack"><img src="assets/img-c24982ae3279.webp" width="736" height="608" alt="Black oversized tee with small blue-plume helmet chest print" fetchpriority="high"></span>
+        <span class="g-stack"><img src="assets/img-7b700b1ac42b.webp" width="1318" height="1071" alt="Black oversized tee with small blue-plume helmet chest print" fetchpriority="high"></span>
         <span class="piece-label"><span class="idx">01</span><span class="nm">Oversized Tee</span><span class="cw">Black · £38</span></span>
       </span></button>
       <button class="piece" data-id="hoodie" aria-label="View Hoodie, black, £65"><span class="piece-inner">
@@ -842,7 +918,7 @@ section.block{scroll-margin-top:86px}
       </span></button>
       <button class="piece" data-id="crew" aria-label="View Crewneck Sweatshirt, black, £52"><span class="piece-inner">
         <svg class="hanger" aria-hidden="true"><use href="#hanger"/></svg>
-        <span class="g-stack"><img src="assets/img-de62397dcd62.webp" width="702" height="606" alt="Black crewneck sweatshirt with blue-plume helmet chest print and blue sleeve lettering"></span>
+        <span class="g-stack"><img src="assets/img-166a7390d824.webp" width="1541" height="1204" alt="Black crewneck sweatshirt with blue-plume helmet chest print and blue sleeve lettering"></span>
         <span class="piece-label"><span class="idx">03</span><span class="nm">Crewneck</span><span class="cw">Black · £52</span></span>
       </span></button>
       <button class="piece" data-id="graphic" aria-label="View Graphic Tee, white, £42"><span class="piece-inner">
@@ -852,7 +928,7 @@ section.block{scroll-margin-top:86px}
       </span></button>
       <button class="piece" data-id="cargo" aria-label="View Cargo Pants, black, £58"><span class="piece-inner">
         <svg class="hanger" aria-hidden="true"><use href="#clip-hanger"/></svg>
-        <span class="g-stack"><img src="assets/img-e838fbdeb9eb.webp" width="368" height="638" alt="Black cargo pants with flap thigh pockets and small ARES leg print"></span>
+        <span class="g-stack"><img src="assets/img-3dced548032c.webp" width="673" height="1218" alt="Black cargo pants with flap thigh pockets and small ARES leg print"></span>
         <span class="piece-label"><span class="idx">05</span><span class="nm">Cargo Pants</span><span class="cw">Black · £58</span></span>
       </span></button>
     </div>
@@ -921,7 +997,7 @@ section.block{scroll-margin-top:86px}
 
 
 <section class="statement blueprint" aria-label="Brand statement">
-  <img id="statementArt" src="assets/img-a7b7c31770fe.webp" width="333" height="388" loading="lazy" alt="" aria-hidden="true">
+  <img id="statementArt" src="assets/img-c7d95554e86f.webp" width="559" height="837" loading="lazy" alt="" aria-hidden="true">
   <h2 class="display"><span class="w">Strength<span class="stop">.</span></span><span class="w">Discipline<span class="stop">.</span></span><span class="w">Evolution<span class="stop">.</span></span></h2>
   <p>Not a generic gym brand. A premium technical streetwear label built like armour for every day — oversized fits, heavyweight feel, prints that read from across the street.</p>
 </section>
@@ -996,15 +1072,15 @@ section.block{scroll-margin-top:86px}
 <section class="block" id="lookbook">
   <div class="sec-head reveal">
     <h2 class="display">Drop 01 lookbook<span class="stop">.</span></h2>
-    <p>The board row: all five pieces together. Design mockups at sample stage — final print files are redrawn clean and checked on samples.</p>
+    <p>All five pieces together. Design mockups at sample stage — final print files are redrawn clean and checked on samples.</p>
   </div>
   <div class="look-grid">
-    <img class="reveal" src="assets/img-9e4668686f76.webp" width="865" height="360" loading="lazy" alt="Drop 01 board row: black hoodie, black crewneck, white graphic tee and black cargo pants">
+    <div class="look-row reveal" role="img" aria-label="Drop 01 row: black oversized tee, black hoodie, black crewneck, white graphic tee and black cargo pants"><img src="assets/img-7b700b1ac42b.webp" width="1318" height="1071" loading="lazy" alt=""><img src="assets/img-3f47596731f0.webp" width="1000" height="649" loading="lazy" alt=""><img src="assets/img-166a7390d824.webp" width="1541" height="1204" loading="lazy" alt=""><img src="assets/img-dba632a2ced8.webp" width="1055" height="1067" loading="lazy" alt=""><img src="assets/img-3dced548032c.webp" width="673" height="1218" loading="lazy" alt=""></div>
     <img class="reveal" src="assets/img-fa1cb38b6bb7.webp" width="1059" height="1100" loading="lazy" alt="Graphic Tee hero shot: white oversized tee with huge blue-plume helmet print">
   </div>
   <div class="style-rows">
     <div class="style-row reveal">
-      <img src="assets/img-3da400a47db4.webp" width="839" height="637" loading="lazy" alt="Oversized Tee back: large blue-plume helmet print with vertical ARES">
+      <img src="assets/img-03f973aa676c.webp" width="1792" height="1280" loading="lazy" alt="Oversized Tee back: large blue-plume helmet print with vertical ARES">
       <div><h3 class="display"><span class="idx">01</span> Oversized Tee — £38</h3>
       <p>Quiet from the front — small helmet on the chest. The back is the billboard: full helmet, blue slashes, vertical ARES. Wear it with the cargo pants and let the back do the talking.</p></div>
     </div>
@@ -1014,7 +1090,7 @@ section.block{scroll-margin-top:86px}
       <p>The anchor. Chest wordmark, slashes running down both sleeves so the brand reads in motion, from the side, in a crowd. Layer it over the Graphic Tee.</p></div>
     </div>
     <div class="style-row reveal">
-      <img src="assets/img-bde4f52e2064.webp" width="702" height="606" loading="lazy" alt="Crewneck front: helmet chest print, blue sleeve lettering">
+      <img src="assets/img-b579c6769948.webp" width="1792" height="1280" loading="lazy" alt="Crewneck front: helmet chest print, blue sleeve lettering">
       <div><h3 class="display"><span class="idx">03</span> Crewneck — £52</h3>
       <p>The clean one. Helmet on the chest, ARES down the sleeve, nothing else. The piece that works every day without trying.</p></div>
     </div>
@@ -1024,7 +1100,7 @@ section.block{scroll-margin-top:86px}
       <p>The hero. Full-size helmet, A mark on chest and sleeves, Strength Discipline Evolution printed where you can read it. Black cargo below, nothing competing.</p></div>
     </div>
     <div class="style-row reveal">
-      <img src="assets/img-4a7f700028a5.webp" width="368" height="638" loading="lazy" alt="Cargo Pants front: flap thigh pockets, small ARES leg print">
+      <img src="assets/img-46434064fb3a.webp" width="1792" height="1280" loading="lazy" alt="Cargo Pants front: flap thigh pockets, small ARES leg print">
       <div><h3 class="display"><span class="idx">05</span> Cargo Pants — £58</h3>
       <p>The base every top in the drop sits on. Flap pockets, tapered leg, small ARES at the calf. Black on black with any of the four tops.</p></div>
     </div>
@@ -1036,25 +1112,25 @@ section.block{scroll-margin-top:86px}
 <!-- ============ TAGS ============ -->
 <section class="block" id="tags">
   <div class="sec-head reveal">
-    <h2 class="display">Tags &amp; details<span class="stop">.</span></h2>
-    <p>What arrives with the garment, straight from the board: black swing tag, woven A label, slash details. Care details wait for the samples.</p>
+    <h2 class="display">Print &amp; details<span class="stop">.</span></h2>
+    <p>Close up on the pieces: chest helmet, sleeve lettering, back mark and hem label. Care details wait for the samples.</p>
   </div>
   <div class="tag-grid">
     <figure class="tag-card reveal">
-      <img src="assets/img-d88b77da632e.webp" width="217" height="169" loading="lazy" alt="Black swing tag with blue-plume helmet and ARES wordmark">
-      <figcaption><b>Swing tag.</b> Black card, helmet and wordmark, blue slashes at the base.</figcaption>
+      <img src="assets/img-49d3a221a3f0.webp" width="610" height="460" loading="lazy" alt="Chest print close-up: blue-plume Spartan helmet above the ARES wordmark on black cotton">
+      <figcaption><b>Chest print.</b> Blue-plume helmet over the wordmark, small and sharp.</figcaption>
     </figure>
     <figure class="tag-card reveal">
-      <img src="assets/img-cd5336c0fdb6.webp" width="217" height="172" loading="lazy" alt="Woven neck label with white A mark on black">
-      <figcaption><b>Woven label.</b> The A mark alone, white on black, at the neck and hem.</figcaption>
+      <img src="assets/img-b3ce59c74262.webp" width="627" height="691" loading="lazy" alt="Sleeve close-up: vertical electric-blue ARES lettering down the crewneck sleeve">
+      <figcaption><b>Sleeve print.</b> Vertical blue ARES, readable from the side.</figcaption>
     </figure>
     <figure class="tag-card reveal">
-      <img src="assets/img-f0db1001ed44.webp" width="224" height="172" loading="lazy" alt="Blue diagonal slash stripes detail on black fabric">
-      <figcaption><b>Slash detail.</b> The diagonal blue stripes that run through sleeves and packaging.</figcaption>
+      <img src="assets/img-c2bcac89a53a.webp" width="609" height="487" loading="lazy" alt="Back mark close-up: ARES wordmark with blue slashes and Strength Discipline Evolution on white cotton">
+      <figcaption><b>Back mark.</b> Wordmark, blue slashes, the line underneath.</figcaption>
     </figure>
     <figure class="tag-card reveal">
-      <img src="assets/img-10eea5fe3337.webp" width="224" height="169" loading="lazy" alt="Sleeve detail with blue slashes and ARES lettering">
-      <figcaption><b>Sleeve print.</b> Slashes plus ARES, readable from the side.</figcaption>
+      <img src="assets/img-a7c6f31a4f50.webp" width="932" height="461" loading="lazy" alt="Hem close-up: heavyweight black cotton with a small woven label at the hem">
+      <figcaption><b>Hem label.</b> Small woven label, heavyweight cotton, clean stitching.</figcaption>
     </figure>
   </div>
   <p class="sample-note reveal" style="margin:clamp(28px,4vh,44px) 0 0"><strong>Care and fabric labels</strong> are added once the sample garments are approved — composition, wash symbols and sizing confirmed on the real pieces, nothing printed before then.</p>
@@ -1069,14 +1145,14 @@ section.block{scroll-margin-top:86px}
     <p>Nine posts to open the account: the helmet, the five pieces, the details. Captions in brand voice, ready to shoot against the samples.</p>
   </div>
   <div class="social-grid">
-    <figure class="post reveal"><div class="tile"><img src="assets/img-2582a10c13db.webp" width="402" height="388" loading="lazy" alt="ARES primary lockup with blue-plume helmet"></div><figcaption><b>01 — The mark.</b> Blue plume, ink helmet. Strength. Discipline. Evolution.</figcaption></figure>
+    <figure class="post reveal"><div class="tile ink"><img src="assets/img-c7d95554e86f.webp" width="559" height="837" loading="lazy" alt="ARES blue-plume Spartan helmet artwork"></div><figcaption><b>01 — The mark.</b> Blue plume, ink helmet. Strength. Discipline. Evolution.</figcaption></figure>
     <figure class="post reveal"><div class="tile"><img src="assets/img-fa1cb38b6bb7.webp" width="1059" height="1100" loading="lazy" alt="Graphic Tee hero shot" style="object-position:top"></div><figcaption><b>02 — The hero.</b> Graphic Tee, full-size helmet. Drop 01 starts here.</figcaption></figure>
-    <figure class="post reveal"><div class="tile"><img src="assets/img-3da400a47db4.webp" width="839" height="637" loading="lazy" alt="Oversized Tee back print"></div><figcaption><b>03 — The back print.</b> Quiet from the front. The whole brand from behind.</figcaption></figure>
+    <figure class="post reveal"><div class="tile"><img src="assets/img-03f973aa676c.webp" width="1792" height="1280" loading="lazy" alt="Oversized Tee back print"></div><figcaption><b>03 — The back print.</b> Quiet from the front. The whole brand from behind.</figcaption></figure>
     <figure class="post reveal"><div class="tile plain blueprint" style="color:#F3EFE6"><svg class="amark" aria-hidden="true"><use href="#a-mark"/></svg><b class="display">More than<br>clothing.</b></div><figcaption><b>04 — The line.</b> More than clothing. A lifestyle.</figcaption></figure>
     <figure class="post reveal"><div class="tile"><img src="assets/img-62586029c759.webp" width="1000" height="649" loading="lazy" alt="Hoodie with blue slash sleeves"></div><figcaption><b>05 — Slash sleeves.</b> The hoodie reads in motion.</figcaption></figure>
-    <figure class="post reveal"><div class="tile"><img src="assets/img-bde4f52e2064.webp" width="702" height="606" loading="lazy" alt="Crewneck with helmet chest print"></div><figcaption><b>06 — The clean one.</b> Crewneck, helmet on the chest, nothing else needed.</figcaption></figure>
-    <figure class="post reveal"><div class="tile"><img src="assets/img-4a7f700028a5.webp" width="368" height="638" loading="lazy" alt="Cargo pants with ARES leg print"></div><figcaption><b>07 — The base.</b> Cargo pants under every top in the drop.</figcaption></figure>
-    <figure class="post reveal"><div class="tile"><img src="assets/img-d88b77da632e.webp" width="217" height="169" loading="lazy" alt="Black ARES swing tag"></div><figcaption><b>08 — The tag.</b> Black card, blue plume. The parcel is the first advert.</figcaption></figure>
+    <figure class="post reveal"><div class="tile"><img src="assets/img-b579c6769948.webp" width="1792" height="1280" loading="lazy" alt="Crewneck with helmet chest print"></div><figcaption><b>06 — The clean one.</b> Crewneck, helmet on the chest, nothing else needed.</figcaption></figure>
+    <figure class="post reveal"><div class="tile"><img src="assets/img-46434064fb3a.webp" width="1792" height="1280" loading="lazy" alt="Cargo pants with ARES leg print"></div><figcaption><b>07 — The base.</b> Cargo pants under every top in the drop.</figcaption></figure>
+    <figure class="post reveal"><div class="tile"><img src="assets/img-c2bcac89a53a.webp" width="609" height="487" loading="lazy" alt="ARES back mark with blue slashes"></div><figcaption><b>08 — The back mark.</b> Wordmark and slashes. Quiet from behind, still ARES.</figcaption></figure>
     <figure class="post reveal"><div class="tile plain" style="background:#2857EC;color:#fff"><b class="display">Drop 01<br>Samples first.</b></div><figcaption><b>09 — What comes next.</b> One sample of each, checked properly, then Drop 01 opens.</figcaption></figure>
   </div>
 </section>
@@ -1175,7 +1251,7 @@ var PRODUCTS={
    desc:{front:'Front: small blue-plume helmet on the chest, woven A label at the hem. Oversized, heavyweight feel, dropped shoulder.',
          back:'Back: the full helmet print with blue slashes and vertical ARES down the side. Strength. Discipline. Evolution. under the print.'},
    colours:[
-     {name:'Black',dot:'#1C1E25',front:'assets/img-c24982ae3279.webp',back:'assets/img-3b871226d469.webp',thumb:'assets/img-902bd5a36760.webp',
+     {name:'Black',dot:'#1C1E25',front:'assets/img-7b700b1ac42b.webp',back:'assets/img-9c5596f662d2.webp',thumb:'assets/img-3f484676a9a7.webp',
       stock:{XS:4,S:6,M:8,L:8,XL:5,XXL:2}},
      {name:'Cream',dot:'#F3EFE6',front:'assets/img-beac435b02fe.webp',back:'assets/img-cbb78dfcd3c3.webp',thumb:'assets/img-beac435b02fe.webp',
       stock:{XS:3,S:5,M:6,L:6,XL:4,XXL:0}}]},
@@ -1191,7 +1267,7 @@ var PRODUCTS={
    desc:{front:'Front: blue-plume helmet on the chest, vertical blue ARES down the sleeve, ribbed collar, cuffs and hem.',
          back:'Back: ARES wordmark at the upper back with blue slashes beneath, sleeve lettering carrying round.'},
    colours:[
-     {name:'Black',dot:'#1C1E25',front:'assets/img-de62397dcd62.webp',back:'assets/img-cbba3eaf5cd0.webp',thumb:'assets/img-bde4f52e2064.webp',
+     {name:'Black',dot:'#1C1E25',front:'assets/img-166a7390d824.webp',back:'assets/img-db028e575cb8.webp',thumb:'assets/img-b579c6769948.webp',
       stock:{XS:3,S:5,M:7,L:7,XL:4,XXL:2}},
      {name:'Cream',dot:'#F3EFE6',front:'assets/img-efff2eceba57.webp',back:'assets/img-22a10560a236.webp',thumb:'assets/img-efff2eceba57.webp',
       stock:{XS:3,S:4,M:6,L:6,XL:3,XXL:1}}]},
@@ -1199,15 +1275,15 @@ var PRODUCTS={
    desc:{front:'Front: the hero print — huge blue-plume helmet, vertical ARES, A mark on chest and sleeves, Strength. Discipline. Evolution.',
          back:'Back: mostly plain with a small ARES wordmark and blue slashes at the upper back. The front does the shouting.'},
    colours:[
-     {name:'White',dot:'#ffffff',front:'assets/img-dba632a2ced8.webp',back:'assets/img-9f14762dc797.webp',thumb:'assets/img-fa1cb38b6bb7.webp',
+     {name:'White',dot:'#ffffff',front:'assets/img-dba632a2ced8.webp',back:'assets/img-7001a7fc2dc8.webp',thumb:'assets/img-fa1cb38b6bb7.webp',
       stock:{XS:4,S:7,M:9,L:9,XL:5,XXL:2}},
-     {name:'Cream',dot:'#F3EFE6',front:'assets/img-1e9f8787e20c.webp',back:'assets/img-ad7a860823b1.webp',thumb:'assets/img-1e9f8787e20c.webp',
+     {name:'Cream',dot:'#F3EFE6',front:'assets/img-1d5df3294186.webp',back:'assets/img-5fb678a59933.webp',thumb:'assets/img-ee3be4f27f8e.webp',
       stock:{XS:2,S:4,M:6,L:6,XL:3,XXL:1}}]},
  cargo:{idx:'05',name:'Cargo Pants',price:58,sizes:['28','30','32','34','36'],sizeLabel:'Waist 28–36',
-   desc:{front:'Front: flap cargo pockets on both thighs, tapered leg, elasticated cuffs, small ARES print at the calf. Waist sizes are preview.',
+   desc:{front:'Front: flap cargo pockets on both thighs, tapered leg, elasticated cuffs, small ARES print at the lower leg. Waist sizes are preview.',
          back:'Back: cargo pockets wrap round, back patch pockets, small ARES at the calf.'},
    colours:[
-     {name:'Black',dot:'#1C1E25',front:'assets/img-e838fbdeb9eb.webp',back:'assets/img-8050394ece34.webp',thumb:'assets/img-4a7f700028a5.webp',
+     {name:'Black',dot:'#1C1E25',front:'assets/img-3dced548032c.webp',back:'assets/img-8050394ece34.webp',thumb:'assets/img-46434064fb3a.webp',
       stock:{'28':3,'30':5,'32':7,'34':6,'36':3}},
      {name:'Cream',dot:'#F3EFE6',front:'assets/img-d05d49f9d327.webp',back:'assets/img-891122c8cb08.webp',thumb:'assets/img-d05d49f9d327.webp',
       stock:{'28':2,'30':4,'32':5,'34':4,'36':0}}]}
@@ -1282,8 +1358,8 @@ function applyTransforms(snap){
   void stage.offsetWidth;
   var sr=stage.getBoundingClientRect(),mobile=window.innerWidth<=820;
   var bottomH=document.querySelector('.detail-bottom').offsetHeight;
-  var zoneTop=mobile?36:56;
-  var zoneH=Math.max(260,sr.height-bottomH-zoneTop);
+  var zoneTop=mobile?18:30;
+  var zoneH=Math.max(280,sr.height-bottomH-zoneTop);
   var zoneCY=sr.top+zoneTop+zoneH/2;
   var ci=ORDER.indexOf(current);
   var targets={};
@@ -1292,10 +1368,10 @@ function applyTransforms(snap){
     var t={natural:d,
       origin:((d.cx-pr.left)/pr.width*100)+'% '+((d.cy-pr.top)/pr.height*100)+'%'};
     if(id===current){
-      var targetH=Math.min(mobile?560:470,zoneH*0.96);
-      var targetW=mobile?sr.width*1.12:sr.width*0.46;
+      var targetH=Math.min(mobile?620:650,zoneH*0.99);
+      var targetW=mobile?sr.width*1.24:sr.width*0.62;
       var scale=Math.min(targetH/d.h,targetW/d.w);
-      var tx=(sr.left+sr.width/2-(mobile?36:0))-d.cx;
+      var tx=(sr.left+sr.width/2)-d.cx;
       t.transform='translate('+tx+'px,'+(zoneCY-d.cy)+'px) scale('+scale+')';
       t.opacity='1';t.filter='none';t.z='5';
     }else if(!mobile&&Math.abs(j-ci)===1){
@@ -1697,16 +1773,29 @@ document.querySelector('[data-close-search]').addEventListener('click',closeSear
 el('searchInput').addEventListener('input',function(){renderSearch(this.value);});
 
 /* ---------- zoom / artwork close-up ---------- */
-var zoomScale=1,zoomX=0,zoomY=0;
+var zoomScale=1,zoomX=0,zoomY=0,zoomMax=2.6;
 function applyZoom(){
   el('zoomImg').style.transform='translate(calc(-50% + '+zoomX+'px),calc(-50% + '+zoomY+'px)) scale('+zoomScale+')';
 }
 function openZoom(){
   var p=PRODUCTS[current],col=p.colours[colourIdx];
-  el('zoomImg').src=col[view];
-  el('zoomImg').alt=p.name+' '+col.name+' '+view+' — artwork close-up';
+  var img=el('zoomImg');
+  img.src=col[view];
+  img.alt=p.name+' '+col.name+' '+view+' — artwork close-up';
   el('zoomLabel').textContent=p.name+' · '+col.name+' · '+view+' — drag to inspect';
-  zoomScale=1.6;zoomX=0;zoomY=0;applyZoom();
+  zoomX=0;zoomY=0;
+  /* never magnify past the photograph's real resolution — no pixelation */
+  function fitZoom(){
+    var maxH=Math.min(window.innerHeight*0.9,1020);
+    var h=Math.min(maxH,img.naturalHeight||maxH);
+    img.style.height=h+'px';
+    var w=h*(img.naturalWidth/img.naturalHeight);
+    zoomMax=Math.max(1,(img.naturalWidth*1.55)/w);
+    zoomScale=Math.min(1.35,Math.max(0.85,(img.naturalWidth*1.1)/w));
+    applyZoom();
+  }
+  if(img.complete&&img.naturalWidth)fitZoom();
+  else{zoomScale=1;applyZoom();img.onload=fitZoom;}
   el('zoomWrap').classList.add('show');
   el('zoomWrap').setAttribute('aria-hidden','false');
 }
@@ -1716,7 +1805,7 @@ function closeZoom(){
 }
 el('openZoom').addEventListener('click',openZoom);
 el('zoomClose').addEventListener('click',closeZoom);
-el('zoomIn').addEventListener('click',function(){zoomScale=Math.min(4,zoomScale*1.35);applyZoom();});
+el('zoomIn').addEventListener('click',function(){zoomScale=Math.min(zoomMax,zoomScale*1.35);applyZoom();});
 el('zoomOut').addEventListener('click',function(){zoomScale=Math.max(.7,zoomScale/1.35);applyZoom();});
 (function(){
   var stageZ=el('zoomStage'),drag=null;
@@ -1726,7 +1815,7 @@ el('zoomOut').addEventListener('click',function(){zoomScale=Math.max(.7,zoomScal
     if(!drag)return;zoomX=e.clientX-drag.x;zoomY=e.clientY-drag.y;applyZoom();});
   stageZ.addEventListener('pointerup',function(){drag=null;});
   stageZ.addEventListener('dblclick',function(){
-    zoomScale=zoomScale>1.7?1:2.6;zoomX=0;zoomY=0;applyZoom();});
+    zoomScale=zoomScale>1.7?1:Math.min(2.6,zoomMax);zoomX=0;zoomY=0;applyZoom();});
 })();
 
 /* ---------- newsletter (honest: list opens soon, nothing stored) ---------- */
