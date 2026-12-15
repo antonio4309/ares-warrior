@@ -707,6 +707,42 @@ section.block{scroll-margin-top:86px}
   .stock-note{font-size:12px;margin-top:2px}
   .d-msg{margin-top:4px;min-height:18px}
 }
+/* round 3: recommendations as a bottom strip below the controls —
+   never over the garment, title or tags, desktop or phone */
+.detail-bottom{padding-top:20px}
+.controls{margin-top:11px;gap:9px}
+.stock-note{margin:8px 0 0}
+.d-msg{margin:6px 0 0;min-height:0}
+.d-msg:empty{display:none}
+.ghost-num{top:27%}
+.recs{position:static;display:flex;flex-direction:row;align-items:center;
+  justify-content:center;gap:10px;margin-top:10px}
+.recs .caps{writing-mode:horizontal-tb;transform:none;max-width:none;
+  color:var(--muted);text-align:right}
+.rec-btn{width:46px;height:46px;border-radius:14px;flex:none}
+@media(max-width:820px){
+  .detail-bottom{padding-top:18px}
+  .ghost-num{top:30%}
+  .d-msg{margin-top:5px;min-height:0}
+  .recs{display:flex;gap:8px;margin-top:10px}
+  .recs .caps{font-size:9.5px;letter-spacing:.13em;max-width:74px;line-height:1.5}
+  .rec-btn{width:44px;height:44px;border-radius:13px}
+}
+/* full-bleed desktop: no inset panel, no dark side columns.
+   Internal --pad keeps text off the edges; phone layout untouched. */
+@media(min-width:821px){
+  body{padding:0}
+  .panel-app{max-width:none;margin:0;border-radius:0;box-shadow:none}
+  header{top:0}
+  .hero-band,.statement,footer{margin-left:0;margin-right:0;border-radius:0}
+  .hero{min-height:min(780px,calc(100svh - 66px))}
+}
+@media(min-width:1700px){
+  /* very wide screens: a little more breathing room inside the
+     full-width bands so content doesn't hug the far edges */
+  :root{--pad:clamp(64px,5vw,110px)}
+  .rail{padding:0 clamp(54px,5vw,120px)}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
@@ -744,7 +780,6 @@ section.block{scroll-margin-top:86px}
     <nav class="links" aria-label="Sections" style="margin-left:auto">
       <a href="#shop">Shop</a>
       <a href="#collections">Collections</a>
-      <a href="#about">About</a>
     </nav>
     <button class="nav-btn" id="openSearch">Search</button>
     <button class="nav-btn" id="openAccount">Account</button>
@@ -754,7 +789,6 @@ section.block{scroll-margin-top:86px}
   <div class="mobile-menu" id="mobileMenu">
     <a href="#shop">Shop</a>
     <a href="#collections">Collections</a>
-    <a href="#about">About</a>
     <button id="mSearch">Search</button>
     <button id="mAccount">Account</button>
     <a href="#social">Launch grid</a>
@@ -775,7 +809,6 @@ section.block{scroll-margin-top:86px}
     <p>Technical streetwear engineered for everyday movement. Five pieces on one rail — black first, electric blue through everything, the Spartan helmet where it counts.</p>
     <div class="hero-cta">
       <a class="cta-blue" href="#shop">Shop the collection</a>
-      <a class="cta-ghost" href="#about">The brand</a>
     </div>
   </div>
   <div class="hero-meta caps"><span>Drop 01 — five pieces</span><span>Samples first · Checkout opens at launch</span><span>Scroll to the rail ↓</span></div>
@@ -833,7 +866,6 @@ section.block{scroll-margin-top:86px}
     <div class="detail-ui" id="detailUi" aria-hidden="true">
       <button class="close-btn" id="closeDetail" aria-label="Close piece, back to rail">✕</button>
       <div class="tags" id="colourTags" role="group" aria-label="Colourway — hanging tags"></div>
-      <div class="recs" id="recs" aria-label="Complete the drop"></div>
       <div class="detail-bottom">
         <div class="detail-title">
           <span class="detail-index" id="dIndex">01 / 05</span>
@@ -866,6 +898,7 @@ section.block{scroll-margin-top:86px}
         </div>
         <p class="stock-note" id="stockNote"></p>
         <p class="d-msg" id="dMsg" role="status"></p>
+        <div class="recs" id="recs" aria-label="Complete the drop"></div>
       </div>
     </div>
 </section>
@@ -893,7 +926,9 @@ section.block{scroll-margin-top:86px}
   <p>Not a generic gym brand. A premium technical streetwear label built like armour for every day — oversized fits, heavyweight feel, prints that read from across the street.</p>
 </section>
 
-<!-- ============ BRAND ============ -->
+<!-- ============ BRAND (parked at Ant's request — not rendered for now;
+     restore by removing the template wrapper and re-adding the About links) ============ -->
+<template id="brandSection">
 <section class="block" id="about">
   <div class="sec-head reveal">
     <h2 class="display">The brand<span class="stop">.</span></h2>
@@ -953,6 +988,7 @@ section.block{scroll-margin-top:86px}
     </div>
   </div>
 </section>
+</template>
 
 <div class="slash-strip" aria-hidden="true"><div class="slash-strip-inner"></div></div>
 
@@ -1070,7 +1106,7 @@ section.block{scroll-margin-top:86px}
     <div class="foot-cols">
       <div><h4 class="caps">Shop</h4>
         <a href="#shop">The rail — Drop 01</a><a href="#collections">Featured collection</a>
-        <a href="#about">About ARES</a><a href="#social">Launch grid</a></div>
+        <a href="#social">Launch grid</a></div>
       <div><h4 class="caps">Support</h4>
         <button data-panel="shipping">Shipping</button><button data-panel="returns">Returns</button>
         <button data-panel="sizeguide">Size guide</button><button data-panel="privacy">Privacy</button></div>
@@ -1230,37 +1266,72 @@ function drawnRect(img){
   var w=nw*scale,h=nh*scale;
   return {cx:r.left+r.width/2,cy:r.top+h/2,w:w,h:h};
 }
-function applyTransforms(){
+/* FLIP: targets are always computed from each piece's natural (untransformed)
+   rail position, never from wherever the previous piece left it — so the
+   garment settles in the exact same centred spot from every entry point
+   (rail click, recommendation thumbnail, search, arrows). The current visual
+   position is inverted first, so switching still glides instead of jumping. */
+var transformToken=0;
+function applyTransforms(snap){
+  if(!current||closing||!detailOpen)return;
+  var token=++transformToken;
+  var visual={};
+  ORDER.forEach(function(id){visual[id]=drawnRect(pieceImg(id));});
+  stage.classList.add('no-anim');
+  ORDER.forEach(function(id){pieces[id].style.transform='';});
+  void stage.offsetWidth;
   var sr=stage.getBoundingClientRect(),mobile=window.innerWidth<=820;
   var bottomH=document.querySelector('.detail-bottom').offsetHeight;
   var zoneTop=mobile?36:56;
   var zoneH=Math.max(260,sr.height-bottomH-zoneTop);
   var zoneCY=sr.top+zoneTop+zoneH/2;
   var ci=ORDER.indexOf(current);
+  var targets={};
   ORDER.forEach(function(id,j){
-    var p=pieces[id],img=pieceImg(id),d=drawnRect(img);
-    var pr=p.getBoundingClientRect();
-    p.style.transformOrigin=((d.cx-pr.left)/pr.width*100)+'% '+((d.cy-pr.top)/pr.height*100)+'%';
+    var p=pieces[id],d=drawnRect(pieceImg(id)),pr=p.getBoundingClientRect();
+    var t={natural:d,
+      origin:((d.cx-pr.left)/pr.width*100)+'% '+((d.cy-pr.top)/pr.height*100)+'%'};
     if(id===current){
       var targetH=Math.min(mobile?560:470,zoneH*0.96);
       var targetW=mobile?sr.width*1.12:sr.width*0.46;
       var scale=Math.min(targetH/d.h,targetW/d.w);
       var tx=(sr.left+sr.width/2-(mobile?36:0))-d.cx;
-      var ty=zoneCY-d.cy;
-      p.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
-      p.style.opacity='1';p.style.filter='none';p.style.zIndex='5';
+      t.transform='translate('+tx+'px,'+(zoneCY-d.cy)+'px) scale('+scale+')';
+      t.opacity='1';t.filter='none';t.z='5';
     }else if(!mobile&&Math.abs(j-ci)===1){
       var dir=j<ci?-1:1;
       var edgeX=sr.left+sr.width/2+dir*(sr.width/2-170);
-      var gscale=0.6;
-      p.style.transform='translate('+(edgeX-d.cx)+'px,'+(zoneCY-d.cy)+'px) scale('+gscale+')';
-      p.style.opacity='.3';p.style.filter='blur(6px) saturate(.75)';p.style.zIndex='1';
+      t.transform='translate('+(edgeX-d.cx)+'px,'+(zoneCY-d.cy)+'px) scale(.6)';
+      t.opacity='.3';t.filter='blur(6px) saturate(.75)';t.z='1';
     }else{
       var dir2=j<ci?-1:1;
-      p.style.transform='translate('+(dir2*sr.width*0.3)+'px,26px) scale(.68)';
-      p.style.opacity='0';p.style.filter='blur(8px)';p.style.zIndex='1';
+      t.transform='translate('+(dir2*sr.width*0.3)+'px,26px) scale(.68)';
+      t.opacity='0';t.filter='blur(8px)';t.z='1';
+    }
+    targets[id]=t;
+  });
+  function settle(){
+    ORDER.forEach(function(id){
+      var p=pieces[id],t=targets[id];
+      p.style.transform=t.transform;p.style.opacity=t.opacity;p.style.filter=t.filter;
+    });
+  }
+  ORDER.forEach(function(id){
+    var p=pieces[id],t=targets[id],v=visual[id],n=t.natural;
+    p.style.transformOrigin=t.origin;
+    p.style.zIndex=t.z;
+    if(snap||reduced){
+      p.style.transform=t.transform;p.style.opacity=t.opacity;p.style.filter=t.filter;
+    }else{
+      var startScale=n.w?v.w/n.w:1;
+      p.style.transform='translate('+(v.cx-n.cx)+'px,'+(v.cy-n.cy)+'px) scale('+startScale+')';
     }
   });
+  void stage.offsetWidth;
+  stage.classList.remove('no-anim');
+  if(!snap&&!reduced){
+    requestAnimationFrame(function(){if(token===transformToken)settle();});
+  }
 }
 function renderDetail(){
   var p=PRODUCTS[current],col=p.colours[colourIdx];
@@ -1314,15 +1385,28 @@ function renderDetail(){
     b.addEventListener('click',function(){switchProduct(b.dataset.rec);});
   });
 }
+var flipToken=0;
+function clearStacks(){
+  ORDER.forEach(function(id){
+    var s=pieces[id].querySelector('.g-stack');
+    s.style.transform='';s.style.opacity='';
+  });
+}
 function flipGarment(mid){
   var stack=pieces[current].querySelector('.g-stack'),img=pieceImg(current);
-  if(reduced){mid(img);return;}
+  var token=++flipToken;
+  if(reduced){mid(img);applyTransforms(true);return;}
   stack.style.transform='scaleX(.12) rotate(-1.5deg)';
   stack.style.opacity='.2';
   setTimeout(function(){
+    if(token!==flipToken)return;
     mid(img);
     stack.style.transform='';
     stack.style.opacity='1';
+    /* front/back artwork has a different shape — re-centre on the same spot */
+    setTimeout(function(){
+      if(token===flipToken)applyTransforms();
+    },390);
   },210);
 }
 function setColour(i){
@@ -1334,19 +1418,36 @@ function setColour(i){
   setMsg('','');
   renderDetail();
 }
+/* anchor the stage under the sticky header, instantly (CSS smooth-scroll
+   would otherwise drift the garment off screen while it glides) */
+function anchorStage(){
+  var sr=stage.getBoundingClientRect();
+  if(sr.top>=80&&sr.top<=140)return;
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior='auto';
+  stage.scrollIntoView({block:'start'});
+  de.style.scrollBehavior=prev;
+}
 function switchProduct(id){
-  if(id===current||closing)return;
-  var old=pieces[current],op=PRODUCTS[current];
-  pieceImg(current).src=op.colours[0].front;
+  if(id===current||closing||!detailOpen)return;
+  flipToken++;clearStacks();
+  pieceImg(current).src=PRODUCTS[current].colours[0].front;
   current=id;colourIdx=0;view='front';chosenSize=null;qty=1;
   pieceImg(id).src=PRODUCTS[id].colours[0].front;
   setActive(ORDER.indexOf(id),false);
   setMsg('','');
-  pieceImg(id).src=PRODUCTS[id].colours[0].front;
   renderDetail();
   applyTransforms();
+  /* present the new piece centred on screen, wherever the page was scrolled */
+  anchorStage();
+  setTimeout(function(){if(detailOpen&&!closing)anchorStage();},450);
 }
-function setMsg(t,cls){var m=el('dMsg');m.textContent=t;m.className='d-msg '+cls;}
+function setMsg(t,cls){
+  var m=el('dMsg'),had=m.textContent;
+  m.textContent=t;m.className='d-msg '+cls;
+  /* message line appearing/disappearing changes the bottom block height */
+  if(detailOpen&&!closing&&!!had!==!!t)applyTransforms();
+}
 function setView(vw){
   if(vw===view)return;view=vw;
   var col=PRODUCTS[current].colours[colourIdx];
@@ -1354,22 +1455,29 @@ function setView(vw){
   renderDetail();
 }
 function openDetail(id){
-  if(detailOpen||closing)return;
+  if(closing)return;
+  if(detailOpen){
+    /* already in the showroom (e.g. via search) — switch in place */
+    if(id!==current)switchProduct(id);
+    anchorStage();
+    return;
+  }
   current=id;colourIdx=0;view='front';chosenSize=null;qty=1;
   setActive(ORDER.indexOf(id),false);
   setMsg('','');
   renderDetail();
   detailOpen=true;
+  /* no smooth-scroll drift while the showroom is open */
+  document.documentElement.style.scrollBehavior='auto';
   stage.classList.add('detail');
-  var sr=stage.getBoundingClientRect();
-  if(sr.top>76||sr.top<-40)stage.scrollIntoView({behavior:'auto',block:'start'});
+  anchorStage();
   el('detailUi').setAttribute('aria-hidden','false');
   requestAnimationFrame(function(){requestAnimationFrame(applyTransforms);});
   setTimeout(function(){el('closeDetail').focus({preventScroll:true});},reduced?0:620);
 }
 function closeDetail(){
   if(!detailOpen||closing)return;
-  closing=true;
+  closing=true;flipToken++;clearStacks();transformToken++;
   var backTo=pieces[current];
   var p=PRODUCTS[current],img=pieceImg(current);
   img.src=p.colours[0].front;
@@ -1382,6 +1490,7 @@ function closeDetail(){
   });
   setTimeout(function(){
     stage.classList.remove('closing');
+    document.documentElement.style.scrollBehavior='';
     detailOpen=false;closing=false;current=null;
     backTo.focus({preventScroll:true});
   },reduced?0:800);
@@ -1399,11 +1508,7 @@ el('qtyPlus').addEventListener('click',function(){
     cap=Math.max(1,col.stock[chosenSize]-inBag(current,col.name,chosenSize));}
   qty=Math.min(cap,qty+1);renderDetail();});
 window.addEventListener('resize',function(){
-  if(!detailOpen)return;
-  stage.classList.add('no-anim');
-  ORDER.forEach(function(id){pieces[id].style.transform='';});
-  requestAnimationFrame(function(){applyTransforms();
-    requestAnimationFrame(function(){stage.classList.remove('no-anim');});});
+  if(detailOpen&&!closing)applyTransforms(true);
 });
 
 /* basket */
