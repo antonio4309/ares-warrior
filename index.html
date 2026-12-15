@@ -159,7 +159,7 @@ body.motion-paused .g-stack img{animation-play-state:paused}
 html.js .detail-ui{display:block;opacity:0;visibility:hidden;transform:translateY(18px);
   transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .5s}
 .stage.detail .detail-ui{opacity:1;visibility:visible;transform:none;
-  transition:opacity .55s var(--ease) .38s,transform .55s var(--ease) .38s,visibility 0s}
+  transition:opacity .5s var(--ease) .26s,transform .5s var(--ease) .26s,visibility 0s}
 .stage.closing .detail-ui{opacity:1;visibility:visible;transform:none}
 .stage.closing .detail-ui>*{opacity:0;transition:opacity .3s var(--ease)}
 .detail-ui button{pointer-events:auto}
@@ -584,6 +584,129 @@ footer{color:var(--cream);overflow:hidden;margin:clamp(12px,2vw,24px);border-rad
   .statement img{right:-46%;opacity:.4}
 }
 
+/* ---- composition fixes: phone first, detail layering, glide speed ---- */
+.hero{min-height:min(800px,calc(100svh - 84px))}
+.hero-garment{display:none}
+.rail-hint{display:none}
+.stage{background-color:var(--cream);scroll-margin-top:86px}
+section.block{scroll-margin-top:86px}
+.piece{transition:transform .78s cubic-bezier(.22,1,.32,1),opacity .5s var(--ease),filter .78s var(--ease)}
+.g-stack{transition:transform .38s cubic-bezier(.22,1.3,.36,1),opacity .2s var(--ease)}
+.piece-label{position:relative;z-index:2}
+.piece-label .nm{white-space:nowrap}
+.piece.is-active .piece-label .idx{background:var(--blue);color:#fff;padding:2px 10px;border-radius:999px}
+.detail-bottom{padding-top:36px}
+.detail-bottom::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,239,230,0),rgba(243,239,230,.94) 24%,var(--cream) 42%)}
+.detail-bottom .line{color:#3f424b}
+.detail-links button{color:var(--ink);background:var(--paper);border:1.5px solid var(--line);
+  border-radius:999px;padding:8px 14px;text-decoration:none}
+.detail-links button:hover{border-color:var(--blue);color:var(--blue-d)}
+.size-btn[disabled]{opacity:1;color:#5d6068;background:var(--cream-2);
+  border-style:dashed;text-decoration:line-through}
+.stock-note{color:#44474f}
+@media(max-width:820px){
+  /* hero fills the first screen: type + CTA up top, garment below */
+  .hero{min-height:calc(100svh - 68px);align-items:flex-start}
+  .hero-art{right:-34%;top:56%;height:82%;opacity:.45}
+  .hero-garment{display:block;position:absolute;right:-7%;bottom:-2%;z-index:1;
+    height:clamp(370px,50svh,560px);width:auto;max-width:none;pointer-events:none;
+    filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+  .hero-in{padding:32px 20px 0;width:100%}
+  .hero .caps{font-size:10px;letter-spacing:.18em}
+  .hero h1{font-size:clamp(46px,13vw,68px);margin-top:14px}
+  .hero p{font-size:15.5px;max-width:36ch;margin-top:16px}
+  .hero-cta{margin-top:24px;gap:10px;flex-wrap:nowrap}
+  .cta-blue,.cta-ghost{padding:14px 20px;font-size:13px;white-space:nowrap}
+  .hero-meta{display:flex;left:20px;right:auto;bottom:16px;z-index:3}
+  .hero-meta span{background:rgba(28,30,37,.78);color:var(--cream);
+    padding:8px 14px;border-radius:999px}
+  .hero-meta span:nth-child(2),.hero-meta span:nth-child(3){display:none}
+  .hero-slashes{top:20px;right:20px}
+  /* showroom heading fully inside the cream panel, clear of the header */
+  .stage{scroll-margin-top:72px}
+  .stage-head{padding:26px 20px 0;position:relative;z-index:3}
+  .stage-head h2{font-size:clamp(36px,10.5vw,52px)!important}
+  .stage-intro p{max-width:42ch}
+  /* rail: bigger garments, labels clear, swipe hint, no arrows over the peek */
+  .arrow{display:none}
+  .g-stack{height:clamp(290px,34svh,380px)}
+  .piece-label{padding-bottom:40px}
+  .piece-label .nm{font-size:19px}
+  .rail-hint{display:block;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    z-index:3;white-space:nowrap;color:var(--muted);font-size:10px;pointer-events:none;
+    background:rgba(243,239,230,.88);padding:6px 14px;border-radius:999px}
+  .stage.detail .rail-hint{display:none}
+  /* detail: one screen, title clear of the garment, tags + close inside */
+  .stage.detail{height:calc(100svh - 66px);min-height:700px}
+  .close-btn{top:14px;right:14px;z-index:9}
+  .tags{top:80px;right:14px;left:auto;gap:12px}
+  .swing-tag{width:64px}
+  .tag-inner{padding:22px 6px 10px}
+  .swing-tag img{width:36px;height:36px}
+  .ghost-num{top:31%;font-size:170px}
+  .detail-bottom{padding:32px 16px 18px}
+  .detail-bottom h2{font-size:30px}
+  .controls{margin-top:12px;gap:10px;width:100%}
+  .ctl-row{width:100%}
+  .seg button{padding:9px 22px}
+  .size-row{flex-wrap:nowrap;gap:5px}
+  .size-btn{min-width:47px;padding:9px 8px}
+  .add-btn{padding:14px 28px}
+  .detail-links button{font-size:12px;padding:8px 12px}
+  .stock-note{font-size:12.5px}
+}
+/* round 2: bigger garments, overlay anchored to stage, compact controls */
+.hero{min-height:min(740px,calc(100svh - 110px))}
+.hero .hero-meta{color:#d8d5cb;text-shadow:0 2px 12px rgba(28,30,37,.9)}
+.hero h1{font-size:clamp(52px,7.2vw,108px)}
+.stage{height:min(760px,calc(100svh - 104px));min-height:620px}
+.g-stack{height:clamp(320px,42vh,400px)}
+.g-stack img{width:116%;max-width:none}
+.piece[data-id="hoodie"] .g-stack img{width:116%}
+.piece[data-id="crew"] .g-stack img{width:112%}
+.piece[data-id="graphic"] .g-stack img{width:100%}
+.piece[data-id="cargo"] .g-stack img{width:60%}
+.tags{top:104px}
+.ghost-num{top:35%}
+.recs{left:clamp(16px,3vw,44px);top:20px;flex-direction:row;align-items:center}
+.recs .caps{writing-mode:horizontal-tb;transform:none;max-width:74px;line-height:1.5}
+.rec-btn{width:56px;height:56px;background:rgba(255,253,248,.92)}
+.detail-bottom::before{background:linear-gradient(180deg,rgba(243,239,230,0),rgba(243,239,230,.92) 38%,var(--cream) 62%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+@media(max-width:820px){
+  .hero{min-height:calc(100svh - 68px)}
+  .hero h1{font-size:clamp(46px,13vw,68px)}
+  .hero-in{padding-top:26px}
+  .hero-garment{height:clamp(340px,44svh,500px)}
+  .hero p{text-shadow:0 2px 14px rgba(28,30,37,.85)}
+  .cta-ghost{background:rgba(28,30,37,.74)}
+  .stage{height:auto;min-height:0}
+  .stage.detail{height:calc(100svh - 78px);min-height:700px}
+  .g-stack{height:clamp(290px,34svh,380px)}
+  .g-stack img{width:124%}
+  .piece[data-id="hoodie"] .g-stack img{width:124%}
+  .piece[data-id="crew"] .g-stack img{width:118%}
+  .piece[data-id="graphic"] .g-stack img{width:104%}
+  .piece[data-id="cargo"] .g-stack img{width:64%}
+  .controls .ctl-row:last-child{flex-wrap:nowrap}
+  .qty button{width:34px}
+  .add-btn{padding:13px 18px;font-size:13.5px;white-space:nowrap}
+  .tags{top:82px}
+  .ghost-num{top:30%}
+  .detail-bottom{padding:24px 16px 16px}
+  .detail-bottom .desc{display:block;font-size:13.5px;margin-top:6px;max-width:44ch}
+  .detail-bottom .line{letter-spacing:.16em;font-size:10.5px;margin-top:5px}
+  .controls{margin-top:10px;gap:8px}
+  .qty button{width:36px;height:36px}
+  .d-price{font-size:21px}
+  .add-btn{padding:13px 22px;font-size:14px}
+  .detail-links{margin-top:2px}
+  .detail-links button{font-size:11.5px;padding:7px 11px}
+  .stock-note{font-size:12px;margin-top:2px}
+  .d-msg{margin-top:4px;min-height:18px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
@@ -643,6 +766,7 @@ footer{color:var(--cream);overflow:hidden;margin:clamp(12px,2vw,24px);border-rad
 <!-- ============ CAMPAIGN HERO ============ -->
 <section class="hero blueprint" aria-label="ARES Warrior campaign">
   <img class="hero-art" id="heroArt" src="assets/img-a7b7c31770fe.webp" width="333" height="388" alt="" aria-hidden="true">
+  <img class="hero-garment" src="assets/img-dba632a2ced8.webp" width="1055" height="1067" alt="" aria-hidden="true">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-slashes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero-in" id="heroIn">
@@ -699,9 +823,11 @@ footer{color:var(--cream);overflow:hidden;margin:clamp(12px,2vw,24px);border-rad
         <span class="piece-label"><span class="idx">05</span><span class="nm">Cargo Pants</span><span class="cw">Black · £58</span></span>
       </span></button>
     </div>
-    <button class="arrow prev" id="railPrev" aria-label="Previous piece">←</button>
-    <button class="arrow next" id="railNext" aria-label="Next piece">→</button>
+    <button class="arrow prev" id="railPrev" aria-label="Open previous piece">←</button>
+    <button class="arrow next" id="railNext" aria-label="Open next piece">→</button>
+    <div class="rail-hint caps" aria-hidden="true">Swipe to browse · Tap a piece to open</div>
 
+  </div>
     <!-- detail overlay -->
     <div class="ghost-num" id="ghostNum" aria-hidden="true">01</div>
     <div class="detail-ui" id="detailUi" aria-hidden="true">
@@ -734,15 +860,14 @@ footer{color:var(--cream);overflow:hidden;margin:clamp(12px,2vw,24px);border-rad
           </div>
         </div>
         <div class="detail-links">
-          <button id="openZoom">Zoom / artwork close-up</button>
+          <button id="openZoom">Zoom · artwork</button>
           <button data-panel="sizeguide">Size guide</button>
-          <button data-panel="shipping">Shipping &amp; availability</button>
+          <button data-panel="shipping">Shipping</button>
         </div>
         <p class="stock-note" id="stockNote"></p>
         <p class="d-msg" id="dMsg" role="status"></p>
       </div>
     </div>
-  </div>
 </section>
 
 <div class="slash-strip" aria-hidden="true"><div class="slash-strip-inner"></div></div>
@@ -1077,12 +1202,15 @@ function setActive(i,scroll){
   ORDER.forEach(function(id,j){pieces[id].classList.toggle('is-active',j===activeIdx);});
   if(scroll&&window.innerWidth<=820){
     var p=pieces[ORDER[activeIdx]];
-    rail.scrollTo({left:p.offsetLeft-rail.clientWidth*0.12,behavior:reduced?'auto':'smooth'});
+    rail.scrollTo({left:p.offsetLeft+p.offsetWidth/2-rail.clientWidth/2,
+      behavior:reduced?'auto':'smooth'});
   }
 }
 setActive(0,false);
-el('railPrev').addEventListener('click',function(){setActive(activeIdx-1,true);});
-el('railNext').addEventListener('click',function(){setActive(activeIdx+1,true);});
+el('railPrev').addEventListener('click',function(){
+  openDetail(ORDER[(activeIdx-1+ORDER.length)%ORDER.length]);});
+el('railNext').addEventListener('click',function(){
+  openDetail(ORDER[(activeIdx+1)%ORDER.length]);});
 rail.addEventListener('scroll',function(){
   if(window.innerWidth>820||stage.classList.contains('detail'))return;
   var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;
@@ -1104,24 +1232,28 @@ function drawnRect(img){
 }
 function applyTransforms(){
   var sr=stage.getBoundingClientRect(),mobile=window.innerWidth<=820;
+  var bottomH=document.querySelector('.detail-bottom').offsetHeight;
+  var zoneTop=mobile?36:56;
+  var zoneH=Math.max(260,sr.height-bottomH-zoneTop);
+  var zoneCY=sr.top+zoneTop+zoneH/2;
   var ci=ORDER.indexOf(current);
   ORDER.forEach(function(id,j){
     var p=pieces[id],img=pieceImg(id),d=drawnRect(img);
     var pr=p.getBoundingClientRect();
     p.style.transformOrigin=((d.cx-pr.left)/pr.width*100)+'% '+((d.cy-pr.top)/pr.height*100)+'%';
     if(id===current){
-      var targetH=mobile?262:Math.min(sr.height*0.47,460);
-      var targetW=mobile?sr.width*0.74:sr.width*0.42;
+      var targetH=Math.min(mobile?560:470,zoneH*0.96);
+      var targetW=mobile?sr.width*1.12:sr.width*0.46;
       var scale=Math.min(targetH/d.h,targetW/d.w);
-      var tx=(sr.left+sr.width/2)-d.cx;
-      var ty=(sr.top+(mobile?218:sr.height*0.30))-d.cy;
+      var tx=(sr.left+sr.width/2-(mobile?36:0))-d.cx;
+      var ty=zoneCY-d.cy;
       p.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
       p.style.opacity='1';p.style.filter='none';p.style.zIndex='5';
     }else if(!mobile&&Math.abs(j-ci)===1){
       var dir=j<ci?-1:1;
       var edgeX=sr.left+sr.width/2+dir*(sr.width/2-170);
       var gscale=0.6;
-      p.style.transform='translate('+(edgeX-d.cx)+'px,'+(sr.top+sr.height*0.42-d.cy)+'px) scale('+gscale+')';
+      p.style.transform='translate('+(edgeX-d.cx)+'px,'+(zoneCY-d.cy)+'px) scale('+gscale+')';
       p.style.opacity='.3';p.style.filter='blur(6px) saturate(.75)';p.style.zIndex='1';
     }else{
       var dir2=j<ci?-1:1;
@@ -1134,7 +1266,7 @@ function renderDetail(){
   var p=PRODUCTS[current],col=p.colours[colourIdx];
   el('dIndex').textContent=p.idx+' / 05';
   el('dName').textContent=p.name;
-  el('dLine').textContent=col.name+' · '+p.sizeLabel+' · Preview price · Sample stage';
+  el('dLine').textContent=col.name+' · '+p.sizeLabel+' · Preview price';
   el('dDesc').textContent=p.desc[view];
   el('dPrice').textContent=money(p.price*qty);
   el('qtyOut').textContent=qty;
@@ -1171,7 +1303,7 @@ function renderDetail(){
       :col.name+' '+chosenSize+' — in the preview allocation. Samples first, checkout at launch.';
     note.className='stock-note'+(left<=3?' low':'');
   }else{
-    note.textContent='Choose a size — preview allocation shown per colourway.';
+    note.textContent='Choose a size — preview allocation per colourway.';
     note.className='stock-note';
   }
   el('recs').innerHTML='<span class="caps">Complete the drop</span>'+ORDER.filter(function(id){return id!==current;}).map(function(id){
@@ -1191,7 +1323,7 @@ function flipGarment(mid){
     mid(img);
     stack.style.transform='';
     stack.style.opacity='1';
-  },280);
+  },210);
 }
 function setColour(i){
   if(i===colourIdx)return;
@@ -1229,10 +1361,11 @@ function openDetail(id){
   renderDetail();
   detailOpen=true;
   stage.classList.add('detail');
-  stage.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  var sr=stage.getBoundingClientRect();
+  if(sr.top>76||sr.top<-40)stage.scrollIntoView({behavior:'auto',block:'start'});
   el('detailUi').setAttribute('aria-hidden','false');
   requestAnimationFrame(function(){requestAnimationFrame(applyTransforms);});
-  setTimeout(function(){el('closeDetail').focus({preventScroll:true});},reduced?0:700);
+  setTimeout(function(){el('closeDetail').focus({preventScroll:true});},reduced?0:620);
 }
 function closeDetail(){
   if(!detailOpen||closing)return;
@@ -1251,7 +1384,7 @@ function closeDetail(){
     stage.classList.remove('closing');
     detailOpen=false;closing=false;current=null;
     backTo.focus({preventScroll:true});
-  },reduced?0:900);
+  },reduced?0:800);
 }
 ORDER.forEach(function(id){
   pieces[id].addEventListener('click',function(){openDetail(id);});
@@ -1439,8 +1572,7 @@ function renderSearch(q){
   el('searchResults').querySelectorAll('[data-hit]').forEach(function(b){
     b.addEventListener('click',function(){
       closeSearch();
-      el('shop').scrollIntoView({behavior:reduced?'auto':'smooth'});
-      setTimeout(function(){openDetail(b.dataset.hit);},reduced?0:520);
+      openDetail(b.dataset.hit);
     });
   });
 }
@@ -1550,7 +1682,9 @@ if(!reduced){
       ticking=false;
       var y=window.scrollY;
       var art=el('heroArt');
-      if(art&&y<1200)art.style.transform='translateY(calc(-50% + '+(y*0.14)+'px))';
+      if(art&&y<1200&&window.innerWidth>820)
+        art.style.transform='translateY(calc(-50% + '+(y*0.14)+'px))';
+      else if(art)art.style.transform='';
       var st=document.querySelector('.statement');
       if(st){
         var r=st.getBoundingClientRect(),vh=window.innerHeight;
