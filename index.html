@@ -109,7 +109,7 @@ html.is-loading .headline .w,html.is-loading .g,html.is-loading .foot{opacity:0}
 .turn .ph{position:absolute;left:0;top:0;transform:translateX(-50%);
   width:calc(var(--gw)*var(--u));height:calc(var(--gh)*var(--u))}
 .turn .ph img{width:100%;height:100%;object-fit:contain;object-position:top center;
-  filter:drop-shadow(0 calc(10*var(--u)) calc(14*var(--u)) rgba(60,45,30,.18))}
+  mix-blend-mode:multiply}
 .turn .shade{position:absolute;left:0;top:0;transform:translateX(-50%);
   width:calc(var(--gw)*var(--u));height:calc(var(--gh)*var(--u));pointer-events:none;
   background:linear-gradient(90deg,rgba(28,30,37,.22),rgba(28,30,37,0) 55%,rgba(28,30,37,.14));
@@ -162,7 +162,7 @@ body.qv-open .qv-rod{opacity:1}
 .qv-img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .qv-img .face{position:absolute;left:0;top:0;transform:translateX(-50%);
   transition:opacity .25s ease}
-.qv-img .face img{width:100%;height:100%;object-fit:contain;object-position:top center;
+.qv-img .face img{width:100%;height:100%;object-fit:contain;object-position:top center;mix-blend-mode:multiply;
   filter:drop-shadow(0 calc(16*var(--u)) calc(22*var(--u)) rgba(60,45,30,.20))}
 .qv-img .face.back{opacity:0}
 .qv-img.show-back .face.front{opacity:0}
@@ -253,7 +253,7 @@ body.cart-open .page{right:calc(520*var(--u))}
 @keyframes rowIn{from{transform:translateX(calc(30*var(--u)));opacity:0}}
 .cart-thumb{width:calc(76*var(--u));height:calc(96*var(--u));border-radius:calc(8*var(--u));
   background:var(--cream2);display:grid;place-items:center;overflow:hidden}
-.cart-thumb img{width:88%;height:88%;object-fit:contain}
+.cart-thumb img{mix-blend-mode:multiply;width:88%;height:88%;object-fit:contain}
 .cart-name{font-size:calc(17*var(--u));font-weight:600}
 .cart-sub{font-size:calc(14*var(--u));color:#6F665C;line-height:1.5;margin-top:calc(3*var(--u))}
 .cart-controls{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(12*var(--u))}
@@ -407,7 +407,7 @@ body.cart-open .page{right:calc(520*var(--u))}
     <div class="qv-rod" id="qvRod"></div>
     <div class="qv-img" id="qvImg">
       <svg class="qv-hanger" id="qvHanger" viewBox="0 0 120 58" fill="none" aria-hidden="true">
-        <path d="M60 4a6 6 0 1 1 6 6c0 4-6 5-6 10" stroke="#8A6D3F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60 4a6 6 0 1 1 6 6c0 4-6 5-6 10" stroke="#8A6D3F" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M60 20 8 48a4 4 0 0 0 3 7h98a4 4 0 0 0 3-7L60 20Z" fill="#2E2620"/>
       </svg>
       <div class="face front" id="qvFront"><img alt=""></div>
@@ -546,8 +546,8 @@ function drawRail(force){
 
 /* ================= build rail pieces ================= */
 var HANGER='<svg class="hanger" viewBox="0 0 120 58" fill="none" aria-hidden="true">'
- +'<path d="M60 4a6 6 0 1 1 6 6c0 4-6 5-6 10" stroke="#8A6D3F" stroke-width="3" stroke-linecap="round"/>'
- +'<path d="M60 20 8 48a4 4 0 0 0 3 7h98a4 4 0 0 0 3-7L60 20Z" fill="#2E2620"/></svg>';
+ +'<path d="M60 4a6 6 0 1 1 6 6c0 4-6 5-6 10" stroke="#8A6D3F" stroke-width="2.6" stroke-linecap="round"/>'
+ +'<path d="M60 20 12 46M60 20l48 26M12 46h96" stroke="#3A2E24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var pieces=[];
 RAIL.forEach(function(entry,i){
   var id=entry[0],ci=entry[1],p=PRODUCTS[id],c=p.colours[ci];
@@ -724,9 +724,9 @@ function startIntro(){
   var fonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   Promise.race([
     Promise.all(fronts.concat([fonts])),
-    new Promise(function(r){setTimeout(r,1400);})
+    new Promise(function(r){setTimeout(r,700);})
   ]).then(startIntro);
-  setTimeout(startIntro,2500);
+  setTimeout(startIntro,1600);
 })();
 
 /* ================= quick view ================= */
